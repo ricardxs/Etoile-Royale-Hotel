@@ -1,0 +1,239 @@
+:root {
+    --primary-color: #1a1a1a;
+    --secondary-color: #0A2342;
+    --text-color: #333;
+    --white: #ffffff;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Open Sans', sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background: #fdfdfd;
+}
+
+
+header {
+    background: var(--primary-color);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: #0d2cb6ce;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: var(--secondary-color);
+}
+
+
+.hero {
+    background: url('hotel.webp') center/cover no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding: 20px;
+}
+
+.hero h1 {
+    font-family: var(--font-title);
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+}
+
+
+.modern-button {
+    position: relative;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.modern-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.modern-button:hover::before {
+    left: 100%;
+}
+
+
+.about {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.services-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    flex: 0 1 280px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+
+.gallery {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 40px;
+    justify-content: center;
+}
+
+.gallery-container img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.05);
+}
+
+
+.contact {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 60px 10%;
+    text-align: center;
+}
+
+
+footer {
+    background: #111;
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+footer .socials a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        background: var(--primary-color);
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        display: none;
+        padding: 20px;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .gallery-container img {
+        width: 100%;
+    }
+}
